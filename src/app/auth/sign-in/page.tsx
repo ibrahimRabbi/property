@@ -7,13 +7,14 @@ import { useLoginMutation } from '@/redux/baseApi';
 import toast from 'react-hot-toast';
 import { setCookie } from 'cookies-next/client';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { sign } from 'crypto';
 
 type SignInFormData = {
   email: string;
   password: string;
 };
 
-export default function SignIn() {
+const signIn =  () => {
   const [showPassword, setShowPassword] = useState(false);
   const [login] = useLoginMutation();
   const queryParams = useSearchParams()
@@ -39,6 +40,7 @@ export default function SignIn() {
       toast.error((error as any)?.data?.message || 'Something went wrong');
     }
   }
+  
 
   return (
     <div className="h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-blue-50 px-4 sm:px-6 lg:px-8">
@@ -167,3 +169,5 @@ export default function SignIn() {
     </div>
   );
 }
+
+export default signIn;

@@ -1,0 +1,56 @@
+/* General Styles for Modal */
+.password-modal {
+  max-width: 500px; /* Max width for larger screens */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .password-modal {
+    width: 90% !important; /* Modal takes 90% of the screen width on small devices */
+    padding: 10px; /* Reduced padding on smaller devices */
+  }
+
+  .input-fields {
+    margin: 0;
+  }
+
+  .input-field {
+    margin-bottom: 15px; /* Adjust margin between fields */
+  }
+
+  .input-label {
+    font-size: 14px; /* Adjust label font size for mobile */
+  }
+
+  .error-text {
+    font-size: 12px; /* Smaller error text for mobile */
+  }
+
+  .update-btn {
+    font-size: 14px; /* Smaller button text on mobile */
+  }
+}
+
+/* Extra Small Devices (Phones in Portrait Mode) */
+@media (max-width: 480px) {
+  .password-modal {
+    width: 95% !important; /* Modal takes 95% of the screen width on extra small devices */
+  }
+
+  .input-fields {
+    padding: 10px;
+  }
+
+  .input-field {
+    margin-bottom: 12px; /* Adjust margin between fields for small screens */
+  }
+
+  .input-label {
+    font-size: 13px; /* Further reduce font size */
+  }
+
+  .update-btn {
+    font-size: 13px; /* Button text size */
+    padding: 10px 0; /* Reduce padding */
+  }
+}

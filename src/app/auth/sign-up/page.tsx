@@ -1,8 +1,9 @@
 'use client';
 import { useSignupMutation } from '@/redux/baseApi';
 import { setCookie } from 'cookies-next/client';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useForm, SubmitHandler, FieldValues } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -44,7 +45,8 @@ export default function SignUpForm() {
 
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-10">
+   <Suspense fallback={<div>Loading...</div>}>
+     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-10">
       <div className="w-full max-w-[95%] sm:max-w-[85%] md:max-w-xl lg:max-w-2xl bg-white rounded-xl sm:rounded-2xl shadow-lg border-2 border-green-400 p-6 sm:p-8 md:p-10 lg:p-12">
         {/* Header */}
         <div className="text-center mb-6 sm:mb-7 md:mb-8">
@@ -182,9 +184,9 @@ export default function SignUpForm() {
             />
             <label htmlFor="terms" className="text-xs sm:text-sm text-gray-700 leading-relaxed">
               I have read & agreed to Peared{' '}
-              <a href="#" className="text-green-500 hover:text-green-600 underline">
+              <Link href="#" className="text-green-500 hover:text-green-600 underline">
                 Terms of Use
-              </a>{' '}
+              </Link>{' '}
               and{' '}
               <a href="#" className="text-green-500 hover:text-green-600 underline">
                 Privacy Policy
@@ -205,11 +207,12 @@ export default function SignUpForm() {
         {/* Sign In Link */}
         <p className="text-center mt-4 sm:mt-5 md:mt-6 text-gray-600 text-xs sm:text-sm md:text-base">
           Already have an account?{' '}
-          <a href="#" className="text-green-500 hover:text-green-600 font-medium">
+          <Link href="#" className="text-green-500 hover:text-green-600 font-medium">
             Sign In
-          </a>
+          </Link>
         </p>
       </div>
     </div>
+   </Suspense>
   );
 }

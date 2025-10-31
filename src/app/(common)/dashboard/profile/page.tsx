@@ -3,11 +3,14 @@ import React, { useEffect, useState } from 'react';
 import { ChevronDown, SquarePen } from 'lucide-react';
 import { useGetMyProfileQuery, useUpdateProfileMutation } from '@/redux/baseApi';
 import toast from 'react-hot-toast';
+import ChangePasswordModal from './_compo/ChangePassword';
+import PasswordModal from './_compo/ChangePassword';
 
 export default function ProfileEditForm() {
   const [isEditing, setIsEditing] = useState(false);
   const { data, isLoading } = useGetMyProfileQuery({});
   const [updateProfile, { isLoading: isUpdating }] = useUpdateProfileMutation();
+ const [modalVisible, setModalVisible] = useState(false);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -30,7 +33,7 @@ export default function ProfileEditForm() {
     }
   }, [data]);
 
-  console.log('Profile Data:', data);
+ 
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -77,6 +80,7 @@ export default function ProfileEditForm() {
       </div>
     );
   }
+ 
 
   return (
     <div className="bg-white p-4 sm:p-6 md:p-8 max-w-2xl mx-auto rounded-xl sm:rounded-2xl border-2 border-green-300 shadow-sm">
@@ -102,7 +106,7 @@ export default function ProfileEditForm() {
         </div>
 
         {/* Change Password Button */}
-        <button className="bg-green-600 text-white px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium hover:bg-green-700 transition-colors active:scale-95 w-full sm:w-auto">
+        <button  onClick={() => setModalVisible(true)} className="bg-green-600 text-white px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium hover:bg-green-700 transition-colors active:scale-95 w-full sm:w-auto">
           Change Password
         </button>
       </div>
@@ -194,6 +198,7 @@ export default function ProfileEditForm() {
           </button>
         </div>
       )}
+     <PasswordModal visible={modalVisible} setVisible={setModalVisible} />
     </div>
   );
 }

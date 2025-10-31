@@ -6,7 +6,7 @@ import { getCookie } from "cookies-next/client";
 export const baseApi = createApi({
     reducerPath: "baseApi",
     baseQuery: fetchBaseQuery({
-        baseUrl: 'https://agent-mamun.sarv.live/api/v1',
+        baseUrl: 'https://api.carim.com.au/api/v1',
         credentials: "include",
         prepareHeaders: (headers) => {
             const token = getCookie('token');
@@ -204,8 +204,18 @@ export const baseApi = createApi({
             },
             invalidatesTags: ['auth']
         }),
+        changePassword : builder.mutation({
+            query :(payload)=>{
+                return {
+                    url : `/auth/change-password`,
+                    method : "POST",
+                    body:payload
+                }
+            },
+            invalidatesTags: ['auth']
+        }),
     }),
 })
 
 
-export const {useCreateReferanceMutation, useGetAgentHistoryWithSearchQuery, useAssignReciverMutation, useGetAllReferenceQuery, useGetSingleReferenceQuery, useSignupMutation, useUploadImageMutation, useCompletedProfileMutation,useVerifyEmailMutation, useResendOtpMutation, useLoginMutation, useGetMyProfileQuery,useUpdateProfileMutation, useReciverAcceptReferMutation, useSenderSignetureMutation, useUpdateStatusMutation, useGetAllNotificationQuery, useForgetPasswordMutation} = baseApi
+export const {useCreateReferanceMutation, useGetAgentHistoryWithSearchQuery, useAssignReciverMutation, useGetAllReferenceQuery, useGetSingleReferenceQuery, useSignupMutation, useUploadImageMutation, useCompletedProfileMutation,useVerifyEmailMutation, useResendOtpMutation, useLoginMutation, useGetMyProfileQuery,useUpdateProfileMutation, useReciverAcceptReferMutation, useSenderSignetureMutation, useUpdateStatusMutation, useGetAllNotificationQuery, useForgetPasswordMutation, useChangePasswordMutation} = baseApi
