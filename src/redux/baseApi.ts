@@ -1,0 +1,211 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { getCookie } from "cookies-next/client";
+
+
+
+export const baseApi = createApi({
+    reducerPath: "baseApi",
+    baseQuery: fetchBaseQuery({
+        baseUrl: 'https://agent-mamun.sarv.live/api/v1',
+        credentials: "include",
+        prepareHeaders: (headers) => {
+            const token = getCookie('token');
+            headers.set("authorization", `Bearer ${token}`);
+            // headers.set("Content-Type", "application/json");
+        },
+    }),
+    tagTypes: ["auth", 'referance'],
+
+    endpoints: (builder) => ({
+
+        createReferance : builder.mutation({
+            query: (payload) => {
+                return {
+                    url: '/refer',
+                    method: 'POST',
+                    body: payload
+                }
+            }
+        }),
+
+        getAgentHistoryWithSearch : builder.query({
+            query :({name})=>{
+                return {
+                    url : `/user/agents/with-referral-history?limit=10&keyword=${name}`,
+                    method : "GET"
+                }
+            }
+        }),
+
+        assignReciver : builder.mutation({
+            query :(payload)=>{
+                return {
+                    url : `/refer/${payload?.referId}/assign`,
+                    method : "PATCH",
+                    body:payload?.data
+                }
+            }
+        }),
+
+        getAllReference : builder.query({
+            query :({type})=>{
+                return {
+                    url : `/refer?type=${type}`,
+                    method : "GET",
+                }
+            }
+        }),
+
+        getSingleReference : builder.query({
+            query :({id})=>{
+                return {
+                    url : `/refer/${id}`,
+                    method : "GET",
+                }
+            }
+        }),
+
+        reciverAcceptRefer : builder.mutation({
+            query :(payload)=>{
+                return {
+                    url : `/refer/${payload?.id}/accept`,
+                    method : "PATCH",
+                    body:payload?.data
+                }
+            }
+        }),
+        senderSigneture : builder.mutation({
+            query :(payload)=>{
+                return {
+                    url : `/refer/${payload?.id}/confirm`,
+                    method : "PATCH",
+                    body:payload?.data
+                }
+            }
+        }),
+        updateStatus : builder.mutation({
+            query :(payload)=>{
+                return {
+                    url : `/refer/${payload?.id}/status`,
+                    method : "PATCH",
+                    body:payload?.data
+                }
+            }
+        }),
+
+        getAllNotification : builder.query({    
+            query :()=>{
+                return {
+                    url : `/notification?page=1&limit=11&sortField=createdAt&sortOrder=desc`,
+                    method : "GET",
+                }
+            }
+        }),
+
+
+
+
+        login : builder.mutation({
+            query :(payload)=>{
+                return {
+                    url : `/auth/login`,
+                    method : "POST",
+                    body:payload
+                }
+            },
+            invalidatesTags: ['auth']
+        }),
+        signup : builder.mutation({
+            query :(payload)=>{
+                return {
+                    url : `/auth/register`,
+                    method : "POST",
+                    body:payload
+                }
+            },
+            invalidatesTags: ['auth']
+        }),
+
+        verifyEmail : builder.mutation({
+            query :(otp)=>{
+                return {
+                    url : `/auth/verify-email`,
+                    method : "POST",
+                    body:otp
+                }
+            },
+            invalidatesTags: ['auth']
+        }),
+        resendOtp : builder.mutation({
+            query :()=>{
+                return {
+                    url : `/auth/resend-otp`,
+                    method : "POST",
+                }
+            },
+            invalidatesTags: ['auth']
+        }),
+        uploadImage : builder.mutation({
+            query :(file)=>{
+                return {
+                    url : `/upload`,
+                    method : "POST",
+                    body:file
+                }
+            },
+            invalidatesTags: ['auth']   
+        }),
+        completedProfile : builder.mutation({
+            query :(payload)=>{
+                return {
+                    url : `/user/complete`,
+                    method : "PATCH",
+                    body:payload
+                }
+            },
+            invalidatesTags: ['auth']
+        }),
+        getMyProfile : builder.query({
+             query :()=>{
+                 return {
+                     url : `/user/me`,
+                     method : "GET",
+                 }
+             },
+             providesTags: ['auth']
+         }),
+        updateProfile : builder.mutation({
+             query :(payload)=>{
+                 return {
+                     url : `/user/me`,
+                     method : "PATCH",
+                        body:payload
+                 }
+             },
+             invalidatesTags: ['auth']
+         }),
+         forgetPassword : builder.mutation({
+            query :(payload)=>{
+                return {
+                    url : `/auth/forgot-password`,
+                    method : "POST",
+                    body:payload
+                }
+            },
+            invalidatesTags: ['auth']
+        }),
+        resetPassword : builder.mutation({
+            query :(payload)=>{
+                return {
+                    url : `/auth/reset-password`,
+                    method : "POST",
+                    body:payload
+                }
+            },
+            invalidatesTags: ['auth']
+        }),
+    }),
+})
+
+
+export const {useCreateReferanceMutation, useGetAgentHistoryWithSearchQuery, useAssignReciverMutation, useGetAllReferenceQuery, useGetSingleReferenceQuery, useSignupMutation, useUploadImageMutation, useCompletedProfileMutation,useVerifyEmailMutation, useResendOtpMutation, useLoginMutation, useGetMyProfileQuery,useUpdateProfileMutation, useReciverAcceptReferMutation, useSenderSignetureMutation, useUpdateStatusMutation, useGetAllNotificationQuery, useForgetPasswordMutation} = baseApi
