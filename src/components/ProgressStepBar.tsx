@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 
-const ProgressStepBar = () => {
+const ProgressStepBar = ({data}:{data:any}) => {
  
-    
-  const [currentStatus, setCurrentStatus] = useState('accepted');
+
+  const [currentStatus, setCurrentStatus] = useState(data?.status);
   
  
   const steps = [
-    { id: 'new_leads', label: 'New Leads', value: '$947' },
+    { id: 'created', label: 'New Leads', value: '$947' },
     { id: 'accepted', label: 'Accepted', value: '$647' },
     { id: 'listed', label: 'Listed', value: '$847' },
     { id: 'sold', label: 'Sold', value: '$907' },

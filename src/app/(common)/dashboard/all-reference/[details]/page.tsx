@@ -41,7 +41,7 @@ export default function PropertyDetailsForm() {
   const [addSenderSigneture] = useSenderSignetureMutation();
   const [updateStatus] = useUpdateStatusMutation();
 
-  console.log('data', data);
+ 
  
 
   // type: "received"
@@ -125,7 +125,7 @@ export default function PropertyDetailsForm() {
           <Image src={qrCode} alt='qr' className="w-full h-full object-contain" />
         </div>
       </div>
-     <ProgressStepBar/>
+     <ProgressStepBar data={data?.data}/>
       <div className="my-6 sm:my-8 md:my-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-6 lg:gap-8">
           {/* Main Content */}
