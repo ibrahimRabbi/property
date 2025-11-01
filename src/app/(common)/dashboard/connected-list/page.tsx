@@ -1,7 +1,12 @@
- "use client";
+"use client";
+
+import { useConnectedListQuery } from "@/redux/baseApi";
+import { Scan, ScanQrCode } from "lucide-react";
 
 export default function page() {
-    const data = [
+  const { data: connectedList } = useConnectedListQuery({});
+  console.log(connectedList);
+  const data = [
     { name: "Ryan Charmer", number: "45839", role: "Agent", postCode: "1212", address: "Darling Road", incomingRefer: "5", outgoingRefer: "3" },
     { name: "Ryan Charmer", number: "45839", role: "Business", postCode: "1212", address: "Darling Road", incomingRefer: "8", outgoingRefer: "2" },
     { name: "Ryan Charmer", number: "45839", role: "Agent", postCode: "1212", address: "Darling Road", incomingRefer: "12", outgoingRefer: "7" },
@@ -10,8 +15,13 @@ export default function page() {
 
   return (
     <div className="w-full px-4 md:px-0 mb-10">
+
+      <div className='border-b-4 border-green-500 w-full flex items-center justify-between'>
+        <p className='text-green-500 font-medium text-2xl'>Scan A user</p>
+        <ScanQrCode className="size-12 text-gray-600 mb-2" />
+      </div>
       {/* Desktop Table View */}
-      <div className="hidden lg:block bg-white rounded-md shadow-sm overflow-hidden border border-gray-100">
+      <div className="hidden lg:block bg-white rounded-md shadow-sm overflow-hidden border border-gray-100 mt-10">
         <table className="min-w-full text-sm font-poppins">
           <thead>
             <tr className="bg-[#0EA800] text-white text-left">
@@ -53,8 +63,8 @@ export default function page() {
       {/* Mobile/Tablet Card View */}
       <div className="lg:hidden space-y-4">
         {data.map((item, idx) => (
-          <div 
-            key={idx} 
+          <div
+            key={idx}
             className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden"
           >
             {/* Card Header with Name and Role Badge */}
@@ -68,11 +78,10 @@ export default function page() {
                 </div>
               </div>
               <div>
-                <span className={`px-3 py-1.5 rounded-full text-xs font-semibold ${
-                  item.role === "Agent" 
-                    ? "bg-green-100 text-green-800" 
+                <span className={`px-3 py-1.5 rounded-full text-xs font-semibold ${item.role === "Agent"
+                    ? "bg-green-100 text-green-800"
                     : "bg-blue-100 text-blue-800"
-                }`}>
+                  }`}>
                   {item.role}
                 </span>
               </div>
@@ -105,7 +114,7 @@ export default function page() {
                 <span className="text-sm text-gray-800">{item.outgoingRefer}</span>
               </div>
 
-              
+
             </div>
           </div>
         ))}

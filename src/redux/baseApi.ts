@@ -6,7 +6,8 @@ import { getCookie } from "cookies-next/client";
 export const baseApi = createApi({
     reducerPath: "baseApi",
     baseQuery: fetchBaseQuery({
-        baseUrl: 'https://api.carim.com.au/api/v1',
+        // 'https://api.carim.com.au/api/v1',
+        baseUrl: 'https://agent-mamun.sarv.live/api/v1',
         credentials: "include",
         prepareHeaders: (headers) => {
             const token = getCookie('token');
@@ -101,6 +102,27 @@ export const baseApi = createApi({
                 }
             }
         }),
+
+        connectedList : builder.query({    
+            query :()=>{
+                return {
+                    url : `/connection/my-connections?page=1`,
+                    method : "GET",
+                }
+            }
+        }),
+
+         leadStatus : builder.query({    
+            query :()=>{
+                return {
+                    url : `/refer/cards`,
+                    method : "GET",
+                }
+            }
+        }),
+
+
+
 
 
 
@@ -218,4 +240,4 @@ export const baseApi = createApi({
 })
 
 
-export const {useCreateReferanceMutation, useGetAgentHistoryWithSearchQuery, useAssignReciverMutation, useGetAllReferenceQuery, useGetSingleReferenceQuery, useSignupMutation, useUploadImageMutation, useCompletedProfileMutation,useVerifyEmailMutation, useResendOtpMutation, useLoginMutation, useGetMyProfileQuery,useUpdateProfileMutation, useReciverAcceptReferMutation, useSenderSignetureMutation, useUpdateStatusMutation, useGetAllNotificationQuery, useForgetPasswordMutation, useChangePasswordMutation} = baseApi
+export const {useCreateReferanceMutation, useGetAgentHistoryWithSearchQuery, useAssignReciverMutation, useGetAllReferenceQuery, useGetSingleReferenceQuery, useSignupMutation, useUploadImageMutation, useCompletedProfileMutation,useVerifyEmailMutation, useResendOtpMutation, useLoginMutation, useGetMyProfileQuery,useUpdateProfileMutation, useReciverAcceptReferMutation, useSenderSignetureMutation, useUpdateStatusMutation, useGetAllNotificationQuery, useForgetPasswordMutation, useChangePasswordMutation, useConnectedListQuery, useLeadStatusQuery} = baseApi

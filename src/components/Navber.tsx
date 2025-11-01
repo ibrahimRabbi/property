@@ -17,7 +17,7 @@ const Navber = async () => {
         <div className="bg-white w-full shadow-[0_2px_8px_rgba(0,0,0,0.05)] hidden lg:flex fixed top-0 left-0 z-50">
 
             <nav className="flex items-center justify-between w-[80%] mx-auto py-2">
-                <Image width={70} height={70} alt="logo" src={logo} />
+                <Image width={50} height={50} alt="logo" src={logo} />
                 <ul className="flex items-center gap-20 text-xl text-black">
                     <li><Link href='/'>Home</Link></li>
                     <li><Link href='/about-us'>About Us</Link></li>
