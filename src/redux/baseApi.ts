@@ -33,7 +33,8 @@ export const baseApi = createApi({
             query :({name})=>{
                 return {
                     url : `/user/agents/with-referral-history?limit=10&keyword=${name}`,
-                    method : "GET"
+                    method : "GET",
+                   
                 }
             }
         }),
@@ -49,10 +50,11 @@ export const baseApi = createApi({
         }),
 
         getAllReference : builder.query({
-            query :({type})=>{
+            query :(queryParam)=>{
                 return {
-                    url : `/refer?type=${type}`,
+                    url : `/refer`,
                     method : "GET",
+                    params : queryParam
                 }
             }
         }),
@@ -120,6 +122,28 @@ export const baseApi = createApi({
                 }
             }
         }),
+
+        addConnectList : builder.mutation({
+            query : (payload)=>{
+                return {
+                    url : '/connection',
+                    method : 'POST',
+                    body : payload
+                }
+            }
+        }),
+        deleteConnectList : builder.mutation({
+            query : (id)=>{
+                return {
+                    url : `/connection/${id}`,
+                    method : 'DELETE',
+                    
+                }
+            }
+        }),
+
+
+      
 
 
 
@@ -240,4 +264,4 @@ export const baseApi = createApi({
 })
 
 
-export const {useCreateReferanceMutation, useGetAgentHistoryWithSearchQuery, useAssignReciverMutation, useGetAllReferenceQuery, useGetSingleReferenceQuery, useSignupMutation, useUploadImageMutation, useCompletedProfileMutation,useVerifyEmailMutation, useResendOtpMutation, useLoginMutation, useGetMyProfileQuery,useUpdateProfileMutation, useReciverAcceptReferMutation, useSenderSignetureMutation, useUpdateStatusMutation, useGetAllNotificationQuery, useForgetPasswordMutation, useChangePasswordMutation, useConnectedListQuery, useLeadStatusQuery} = baseApi
+export const {useCreateReferanceMutation, useGetAgentHistoryWithSearchQuery, useAssignReciverMutation, useGetAllReferenceQuery, useGetSingleReferenceQuery, useSignupMutation, useUploadImageMutation, useCompletedProfileMutation,useVerifyEmailMutation, useResendOtpMutation, useLoginMutation, useGetMyProfileQuery,useUpdateProfileMutation, useReciverAcceptReferMutation, useSenderSignetureMutation, useUpdateStatusMutation, useGetAllNotificationQuery, useForgetPasswordMutation, useChangePasswordMutation, useConnectedListQuery, useLeadStatusQuery, useAddConnectListMutation, useDeleteConnectListMutation} = baseApi

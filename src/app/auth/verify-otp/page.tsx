@@ -1,6 +1,6 @@
 'use client';
 import { useResendOtpMutation, useVerifyEmailMutation } from '@/redux/baseApi';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useState, useRef, ChangeEvent, KeyboardEvent, ClipboardEvent } from 'react';
 import toast from 'react-hot-toast';
 
@@ -16,7 +16,11 @@ export default function OTPVerification() {
     ];
     const router = useRouter();
     const [verifyEmail] = useVerifyEmailMutation();
-    const [resendOtp] = useResendOtpMutation();   
+    const [resendOtp] = useResendOtpMutation(); 
+    const queryParams = useSearchParams()  
+    const path = queryParams.get('path')  || '/';
+    
+    
 
     const handleChange = (index: number, value: string): void => {
         if (value.length <= 1 && /^\d*$/.test(value)) {
@@ -56,9 +60,14 @@ export default function OTPVerification() {
     const handleVerify = async () => {
         try {
             const verified = await verifyEmail({otp:otp.join('')}).unwrap()
+           
             if (verified?.code === 200) {
                 toast.success(verified?.message)
-                router.push('/auth/sign-in?redirect=/details')
+                if(path === '/auth/forget-password'){
+                    router.push('/auth/sign-in')
+                }else{
+                    router.push('/auth/sign-in?redirect=/details')
+                }
             }
         } catch (err: any) {
             toast.error(err?.data?.message || 'something went wrong')

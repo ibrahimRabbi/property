@@ -10,6 +10,7 @@ import toast from 'react-hot-toast';
 import { set, useForm } from 'react-hook-form';
 import DocumentModal from './_component/DocumentModal';
 import ProgressStepBar from '@/components/ProgressStepBar';
+import ScannerHeader from '../../_component/ScannerHeader';
 
 
 interface FormData {
@@ -119,12 +120,7 @@ export default function PropertyDetailsForm() {
   return (
     <div className="min-h-screen w-full">
       {/* Header */}
-      <div className='border-b-2 sm:border-b-4 border-green-500 w-full flex items-end justify-between gap-2 sm:gap-3 pb-2 sm:pb-3 px-4 sm:px-6 lg:px-8'>
-        <p className='text-[#0EA800] font-medium text-lg sm:text-xl md:text-2xl'>All Reference</p>
-        <div className="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0">
-          <Image src={qrCode} alt='qr' className="w-full h-full object-contain" />
-        </div>
-      </div>
+      <ScannerHeader title='Refer Details'/>
      <ProgressStepBar data={data?.data}/>
       <div className="my-6 sm:my-8 md:my-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-6 lg:gap-8">

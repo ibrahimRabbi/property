@@ -1,6 +1,7 @@
 'use client';
 import { useForgetPasswordMutation } from '@/redux/baseApi';
-import { useRouter } from 'next/navigation';
+import { setCookie } from 'cookies-next/client';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 
@@ -10,6 +11,8 @@ export default function ForgotPassword() {
     const [success, setSuccess] = useState(false);
     const [forgetPassword] = useForgetPasswordMutation()
     const router = useRouter()
+    const currentpath = usePathname()
+    console.log(currentpath);
 
     const validateEmail = (email: string) => {
         const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,13 +34,14 @@ export default function ForgotPassword() {
                 return;
             }
             const forgetting = await forgetPassword({ email }).unwrap();
+            
             if (forgetting?.code === 200) {
                 setSuccess(true);
-                // setTimeout(() => {
                 setSuccess(false);
+                setCookie('token',forgetting?.data?.resetPasswordToken)
                 setEmail('');
-                router.push('/auth/verify-otp');
-                // }, 3000);
+                router.push(`/auth/verify-otp?path=${currentpath}`);
+                
             }
 
 

@@ -1,6 +1,5 @@
 "use client";
-import Image from "next/image";
-import qrCode from "../../../../../../public/qr.svg";
+
 import { Search } from "lucide-react";
 import { useAssignReciverMutation, useGetAgentHistoryWithSearchQuery } from "@/redux/baseApi";
 import { useState } from "react";
@@ -41,15 +40,9 @@ const SelectUserClient = () => {
 
     return (
         <div className="px-4 md:px-8 lg:px-16 py-8">
-            {/* Header */}
-            <div className="border-b-4 border-green-500 w-full flex items-center justify-between">
-                <p className="text-[#0EA800] font-medium text-xl sm:text-2xl">
-                    Send New Reference
-                </p>
-                <Image src={qrCode} alt="qr" className="w-12 h-12 sm:w-auto sm:h-auto" />
-            </div>
+           
 
-            <div className="mt-10">
+            <div className="">
                 {/* Search Bar */}
                 <div className="relative mb-8 flex items-center justify-end">
                     <input

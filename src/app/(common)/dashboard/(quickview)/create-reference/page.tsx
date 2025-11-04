@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import toast from "react-hot-toast";
+import ScannerHeader from "../../_component/ScannerHeader";
 
 type FormValues = {
   ownerName: string;
@@ -41,13 +42,7 @@ export default function PropertyOwnerForm() {
 
   return (
     <div className="w-full px-4 sm:px-6 md:px-10 lg:px-16">
-      {/* Header */}
-      <div className="border-b-4 border-green-500 w-full flex items-center justify-between">
-        <p className="text-[#0EA800] font-medium text-xl sm:text-2xl">
-          Send New Reference
-        </p>
-        <Image src={qrCode} alt="qr" className="w-14 h-14 sm:w-16 sm:h-16" />
-      </div>
+      <ScannerHeader title="Create New Reference"/>
 
       {/* Form Container */}
       <div className="border-[#64F675] border rounded-xl p-6 sm:p-8 md:p-10 bg-white shadow-sm mt-10 sm:mt-14">

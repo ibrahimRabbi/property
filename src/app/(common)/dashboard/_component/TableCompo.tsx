@@ -4,8 +4,8 @@ import { useGetAllReferenceQuery } from "@/redux/baseApi";
 import Link from "next/link";
 import { useState } from "react";
 
-const roles = ["All Roles", "Agent", "Business"];
-const referrers = ["All Referrers", "Sent", "Received"];
+
+ 
 
 export default function ResponsiveRecordsTable({ data }: { data: any }) {
   const [selectedRole, setSelectedRole] = useState("All Roles");
@@ -21,37 +21,8 @@ export default function ResponsiveRecordsTable({ data }: { data: any }) {
             <tr className="bg-[#0EA800] text-white text-left">
               <th className="py-3 px-4 font-semibold">User</th>
               <th className="py-3 px-4 font-semibold">Number</th>
-
-              {/* Role Header with inline dropdown */}
-              <th className="py-3 px-4 font-semibold">
-                <div className="flex items-center gap-2">
-                  <select
-                    value={selectedRole}
-                    onChange={(e) => setSelectedRole(e.target.value)}
-                    className="text-white text-xs rounded-md px-1.5 py-0.5 focus:outline-none bg-[#0EA800] cursor-pointer"
-                  >
-                    {roles.map((role) => (
-                      <option key={role} className="text-black">{role}</option>
-                    ))}
-                  </select>
-                </div>
-              </th>
-
-              {/* Referrer Header with inline dropdown */}
-              <th className="py-3 px-4 font-semibold">
-                <div className="flex items-center gap-2">
-                  <select
-                    value={selectedReferrer}
-                    onChange={(e) => setSelectedReferrer(e.target.value)}
-                    className="text-white text-xs rounded-md px-1.5 py-0.5 focus:outline-none bg-[#0EA800] cursor-pointer"
-                  >
-                    {referrers.map((ref) => (
-                      <option key={ref} className="text-black">{ref}</option>
-                    ))}
-                  </select>
-                </div>
-              </th>
-
+              <th className="py-3 px-4 font-semibold">Role</th>
+              <th className="py-3 px-4 font-semibold">Refer Status</th>
               <th className="py-3 px-4 font-semibold">Post Code</th>
               <th className="py-3 px-4 font-semibold">Address</th>
               <th className="py-3 px-4 font-semibold text-center">Action</th>
