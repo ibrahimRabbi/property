@@ -12,21 +12,21 @@ export default function NotificationList() {
   ];
 
   const {data, error, isLoading} = useGetAllNotificationQuery({});
-console.log(data?.data)
+ 
   return (
     <div className="bg-white p-6 max-w-md">
       <div className="space-y-4">
-        {notifications.map((notification, index) => (
+        {data?.data.map((notification:any, index:number) => (
           <div key={index} className="flex items-start gap-3">
             <div className="mt-1">
               <Bell className="w-5 h-5 text-gray-700" />
             </div>
             <div>
               <p className="text-gray-900 text-sm font-medium">
-                {notification.message}
+                {notification.title}
               </p>
               <p className="text-gray-500 text-xs mt-0.5">
-                {notification.time}
+                {notification.message}
               </p>
             </div>
           </div>

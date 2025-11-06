@@ -6,8 +6,9 @@ import { getCookie } from "cookies-next/client";
 export const baseApi = createApi({
     reducerPath: "baseApi",
     baseQuery: fetchBaseQuery({
-        // 'https://api.carim.com.au/api/v1',
-        baseUrl: 'https://agent-mamun.sarv.live/api/v1',
+       
+        // 'https://agent-mamun.sarv.live/api/v1'
+        baseUrl: 'https://api.carim.com.au/api/v1',
         credentials: "include",
         prepareHeaders: (headers) => {
             const token = getCookie('token');

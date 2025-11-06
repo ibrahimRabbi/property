@@ -12,7 +12,6 @@ const Navber = async () => {
     const myProfile = await getMyProfile();
   
     
-    
     return (
         <div className="bg-white w-full shadow-[0_2px_8px_rgba(0,0,0,0.05)] hidden lg:flex fixed top-0 left-0 z-50">
 
