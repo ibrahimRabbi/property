@@ -4,12 +4,6 @@ import { Bell } from 'lucide-react';
 import { useGetAllNotificationQuery } from '@/redux/baseApi';
 
 export default function NotificationList() {
-  const notifications = [
-    { message: "New agent just registered", time: "Fri 12:30pm" },
-    { message: "New agent just registered", time: "Fri 12:30pm" },
-    { message: "New agent just registered", time: "Fri 12:30pm" },
-    { message: "New agent just registered", time: "Fri 12:30pm" }
-  ];
 
   const {data, error, isLoading} = useGetAllNotificationQuery({});
  
