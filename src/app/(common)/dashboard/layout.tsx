@@ -1,12 +1,17 @@
 'use client';
+import { useGetAllNotificationQuery } from '@/redux/baseApi';
 import { deleteCookie } from 'cookies-next/client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import React, { ReactNode } from 'react';
 
+
+
 const layout = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
     const pathname = usePathname();
+    const { data } = useGetAllNotificationQuery({})
+
 
     const logoutHendler = () => {
         deleteCookie('token');
@@ -28,7 +33,7 @@ const layout = ({ children }: { children: ReactNode }) => {
         { label: 'All Refers', path: '/dashboard/all-reference' },
         { label: 'Connected List', path: '/dashboard/connected-list' },
         { label: 'My Profile', path: '/dashboard/profile' },
-        { label: 'Notification', path: '/dashboard/notification', badge: 1 },
+        { label: 'Notification', path: '/dashboard/notification', badge: data?.data?.length },
     ];
 
     return (
@@ -40,27 +45,27 @@ const layout = ({ children }: { children: ReactNode }) => {
                         {menuItems.map((item) => (
                             <li
                                 key={item.path}
-                                className={`transition cursor-pointer ${
-                                    isActive(item.path)
+                                className={`transition cursor-pointer ${isActive(item.path)
                                         ? 'text-[#2ecc71] font-semibold'
                                         : 'hover:text-[#2ecc71]'
-                                }`}
+                                    }`}
                             >
-                                <Link 
+                                <Link
                                     href={item.path}
-                                    className={item.badge ? "flex items-center gap-2" : ""}
+                                    className={item.badge ? "flex items-center gap-5" : ""}
                                 >
                                     {item.label}
-                                    {item.badge && (
+                                    {item.badge !== undefined && item.badge !== null && (
                                         <span className="bg-red-600 text-white text-[10px] font-semibold rounded-full px-1.5 py-0.5 leading-none">
                                             {item.badge}
                                         </span>
                                     )}
+
                                 </Link>
                             </li>
                         ))}
-                        <li 
-                            onClick={logoutHendler} 
+                        <li
+                            onClick={logoutHendler}
                             className="hover:text-[#2ecc71] transition cursor-pointer"
                         >
                             Log Out
