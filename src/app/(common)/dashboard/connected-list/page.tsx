@@ -11,7 +11,7 @@ import toast from "react-hot-toast";
 export default function page() {
   const { data: connectedList, refetch } = useConnectedListQuery({});
   const [deleteConnection] = useDeleteConnectListMutation()
-  //  console.log(connectedList?.data)
+ 
 
 
   const deleteHandler = async (id: string) => {

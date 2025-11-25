@@ -1,7 +1,7 @@
 "use client";
-import { useCreateReferanceMutation } from "@/redux/baseApi";
-import qrCode from "../../../../../../public/qr.svg";
-import Image from "next/image";
+import { useCreateReferanceMutation, useGetAllReferenceQuery } from "@/redux/baseApi";
+// import qrCode from "../../../../../../public/qr.svg";
+// import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import toast from "react-hot-toast";
@@ -16,10 +16,13 @@ type FormValues = {
   address: string;
 };
 
+
 export default function PropertyOwnerForm() {
+
   const { register, handleSubmit, formState: { errors }, } = useForm<FormValues>();
   const [create] = useCreateReferanceMutation()
   const router = useRouter();
+    const { refetch } = useGetAllReferenceQuery({})
 
 
 
@@ -32,6 +35,7 @@ export default function PropertyOwnerForm() {
       if (created?.code === 201) {
         toast.success(created?.message)
         router.push(`/dashboard/select-user?referId=${created?.data?._id}`);
+        refetch()
       }
      
     } catch (err: any) {

@@ -2,7 +2,7 @@ import React from 'react';
 
 const page = () => {
     return (
-        <div className='mt-12 md:mt-16 lg:mt-24 px-4 md:px-6 lg:px-4 min-h-screen'>
+        <div className='mt-24 lg:mt-32 px-4 md:px-6 lg:px-4 min-h-screen'>
             <div className='text-center mb-8 md:mb-12 lg:mb-16'>
                 <span className='text-sm md:text-base lg:text-lg'>Process Overview</span>
                 <p className='text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[#0EA800] font-semibold mt-2 md:mt-3 lg:mt-4'>

@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { MoveRight, QrCode, ScanLine } from 'lucide-react';
 import Link from 'next/link';
 import ResponsiveRecordsTable from '../_component/TableCompo';
-import { useGetAllReferenceQuery } from '@/redux/baseApi';
+import { useGetAllReferenceQuery, useGetMyProfileQuery } from '@/redux/baseApi';
 import ScannerHeader from '../_component/ScannerHeader';
 
 
@@ -15,14 +15,13 @@ const page = () => {
 
     const { data: receivedReference } = useGetAllReferenceQuery({ type: 'received' });
     const { data: sentReference } = useGetAllReferenceQuery({ type: 'sent' });
-
-   
+    const {data:myProfile} = useGetMyProfileQuery({})
 
 
 
     return (
         <div className='w-full mx-auto'>
-           <ScannerHeader title='Welcome Jhon Smith'/>
+           <ScannerHeader title={`Welcome ${myProfile?.data?.name || ''}`}/>
             <StatusBar />
 
 

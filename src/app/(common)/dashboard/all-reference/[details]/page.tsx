@@ -1,8 +1,8 @@
 'use client'
-import React, { useState } from 'react';
-import StatusBar from '../../_component/StatusBar';
-import Image from 'next/image';
-import qrCode from '../../../../../../public/qr.svg'
+import React, { useRef, useState } from 'react';
+// import StatusBar from '../../_component/StatusBar';
+// import Image from 'next/image';
+// import qrCode from '../../../../../../public/qr.svg'
 import { Upload } from 'lucide-react';
 import { useParams, useSearchParams } from 'next/navigation';
 import { useGetSingleReferenceQuery, useReciverAcceptReferMutation, useSenderSignetureMutation, useUpdateStatusMutation, useUploadImageMutation } from '@/redux/baseApi';
@@ -11,13 +11,15 @@ import { set, useForm } from 'react-hook-form';
 import DocumentModal from './_component/DocumentModal';
 import ProgressStepBar from '@/components/ProgressStepBar';
 import ScannerHeader from '../../_component/ScannerHeader';
+import CountdownTimer from './_component/CountTimer';
+import SignatureCanvas from 'react-signature-canvas';
 
 
 interface FormData {
   commissionShareRate: string;
   commissionRate: string;
   propertyValue: string;
-  receiverSignature: string;
+  receiverSignature?: string;
 }
 
 
@@ -27,9 +29,12 @@ export default function PropertyDetailsForm() {
 
   const [profilePicture, setProfilePicture] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string>('');
-  const [senderSigneture, setSenderSigneture] = useState<string>('');
+  // const [senderSigneture, setSenderSigneture] = useState<string>('');
+  const [receiverSignature, setReceiverSignature] = useState<string>('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-    
+  const sigCanvas = useRef<SignatureCanvas | null>(null);
+
+
   const queryParam = useSearchParams()
   const daynamicSegment = useParams()
   const id = queryParam.get('id')
@@ -42,8 +47,6 @@ export default function PropertyDetailsForm() {
   const [addSenderSigneture] = useSenderSignetureMutation();
   const [updateStatus] = useUpdateStatusMutation();
 
- 
- 
 
   // type: "received"
   // status: "created"
@@ -55,13 +58,26 @@ export default function PropertyDetailsForm() {
     }
   };
 
+
+  const getSignature = () => {
+    if (sigCanvas.current) {
+      const signatureDataUrl = sigCanvas.current.toDataURL();
+      setReceiverSignature(signatureDataUrl);
+      return signatureDataUrl;
+    }
+    return '';
+  };
+
+
   const onSubmit = async (data: FormData) => {
+    const signatureDataUrl = getSignature();
 
     if (!profilePicture) {
       setFileError('Document is required');
       toast.error('Please fix all validation errors before submitting');
       return;
     }
+    
 
     let imageUrl = '';
     try {
@@ -73,7 +89,8 @@ export default function PropertyDetailsForm() {
 
       const dataBody = {
         documents: imageUrl || '',
-        ...data
+        ...data,
+        receiverSignature: signatureDataUrl
       };
 
 
@@ -91,7 +108,11 @@ export default function PropertyDetailsForm() {
 
   const signatureHandler = async () => {
     try {
-      const adding = await addSenderSigneture({ id, data: { senderSignature: senderSigneture } }).unwrap();
+
+       const signatureDataUrl = getSignature();
+
+    
+      const adding = await addSenderSigneture({ id, data: { senderSignature: signatureDataUrl } }).unwrap();
       if (adding?.code === 200) {
         toast.success(adding?.message);
         refetch()
@@ -101,7 +122,7 @@ export default function PropertyDetailsForm() {
     }
   }
 
-   const updateStatusHandler = async () => {
+  const updateStatusHandler = async () => {
     try {
       const adding = await updateStatus({ id, data: { status: 'listed' } }).unwrap();
       if (adding?.code === 200) {
@@ -113,15 +134,29 @@ export default function PropertyDetailsForm() {
     }
   }
 
+  const clearSignature = () => {
+    sigCanvas.current?.clear();
+    setReceiverSignature('');
+  };
+
+
   if (isLoading) {
     return <div className="flex items-center justify-center min-h-screen text-base md:text-lg">Loading...</div>
   }
 
+
   return (
     <div className="min-h-screen w-full">
       {/* Header */}
-      <ScannerHeader title='Refer Details'/>
-     <ProgressStepBar data={data?.data}/>
+      <ScannerHeader title='Refer Details' />
+      {
+        data?.data?.status === 'created' ? <div className='flex items-center justify-end'> <div className='flex items-center gap-2 mt-1 mb-2'>
+          <p>Expire Will : </p>
+          <CountdownTimer createdAt={data?.data?.createdAt} />
+        </div>
+        </div> : ''
+      }
+      <ProgressStepBar data={data?.data} />
       <div className="my-6 sm:my-8 md:my-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-6 lg:gap-8">
           {/* Main Content */}
@@ -172,7 +207,7 @@ export default function PropertyDetailsForm() {
               </div>
             </div>
 
-{/* more details after give input */}
+            {/* more details after give input */}
             {
               data?.data?.status !== 'created' ? (
                 <div className="space-y-4 sm:space-y-5 md:space-y-6 pt-4">
@@ -198,7 +233,7 @@ export default function PropertyDetailsForm() {
                     </div>
                     <div className="text-gray-900 break-words sm:ml-2">
                       <span className="hidden sm:inline">: </span>
-                      <button onClick={()=>setIsModalOpen(true)} className='bg-[#83CD20] rounded-sm px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm text-white cursor-pointer hover:bg-[#73bd10] transition-colors active:scale-95'>
+                      <button onClick={() => setIsModalOpen(true)} className='bg-[#83CD20] rounded-sm px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm text-white cursor-pointer hover:bg-[#73bd10] transition-colors active:scale-95'>
                         View Document
                       </button>
                     </div>
@@ -214,28 +249,28 @@ export default function PropertyDetailsForm() {
 
                   <div className="flex flex-col sm:flex-row text-xs sm:text-sm md:text-base gap-1 sm:gap-0">
                     <div className="text-gray-700 sm:min-w-[140px] md:min-w-[180px] font-medium">
-                     Reciver Signature
+                      Reciver Signature
                     </div>
                     <div className="text-gray-900 break-words sm:ml-2">
                       <span className="hidden sm:inline">: </span>{data?.data?.receiverSignature}
                     </div>
                   </div>
                   {
-                  data?.data?.senderSignature ?  <div className="flex flex-col sm:flex-row text-xs sm:text-sm md:text-base gap-1 sm:gap-0">
-                    <div className="text-gray-700 sm:min-w-[140px] md:min-w-[180px] font-medium">
-                     owner Signature
-                    </div>
-                    <div className="text-gray-900 break-words sm:ml-2">
-                      <span className="hidden sm:inline">: </span>{data?.data?.senderSignature}
-                    </div>
-                  </div> : ''
+                    data?.data?.senderSignature ? <div className="flex flex-col sm:flex-row text-xs sm:text-sm md:text-base gap-1 sm:gap-0">
+                      <div className="text-gray-700 sm:min-w-[140px] md:min-w-[180px] font-medium">
+                        owner Signature
+                      </div>
+                      <div className="text-gray-900 break-words sm:ml-2">
+                        <span className="hidden sm:inline">: </span>{data?.data?.senderSignature}
+                      </div>
+                    </div> : ''
                   }
                 </div>
               ) : ''
             }
 
 
-{/* signeture filed */}
+            {/* signeture filed */}
             {
               data?.data?.status === 'accepted' && data?.data?.type === 'sent' && (
                 <div>
@@ -246,10 +281,27 @@ export default function PropertyDetailsForm() {
                     <div className="flex-1 w-full">
                       <div className="flex items-start gap-2">
                         <span className="hidden sm:inline pt-2">:</span>
-                        <textarea
-                          onChange={(e) => setSenderSigneture(e.target.value)}
-                          className={`w-full border-gray-300 bg-gray-50 hover:border-green-200 focus:border-green-200 h-24 sm:h-28 md:h-32 border rounded px-3 py-2 text-xs sm:text-sm md:text-base focus:outline-none focus:ring-2 'focus:ring-blue-500'} focus:border-transparent resize-none`}
-                          placeholder="Enter your signature" />
+                        <div>
+                          <SignatureCanvas
+                            ref={sigCanvas}
+                            backgroundColor="#faf9f7"
+                            penColor="black"
+                            canvasProps={{ width: 570, className: 'sigCanvas border border-gray-300 rounded' }}
+                            onEnd={() => {
+                              const signatureDataUrl = sigCanvas.current?.toDataURL();
+                              setReceiverSignature(signatureDataUrl || '');
+                            }}
+                          />
+                          <div className="flex justify-between mt-2">
+                            <button
+                              type="button"
+                              onClick={clearSignature}
+                              className="bg-red-500 text-white px-4 py-1.5 rounded text-xs hover:bg-red-600 transition-colors"
+                            >
+                              Clear
+                            </button>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -276,7 +328,7 @@ export default function PropertyDetailsForm() {
             }
 
 
-{/* //input fileds for reciver */}
+            {/* //input fileds for reciver */}
             {
               data?.data?.status === 'created' && data?.data?.type === 'received' && (
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5 md:space-y-6 pt-4 lg:w-[70%]">
@@ -400,25 +452,34 @@ export default function PropertyDetailsForm() {
                     <div className="text-gray-700 sm:min-w-[140px] md:min-w-[180px] font-medium sm:pt-2">
                       Create Signature
                     </div>
+
                     <div className="flex-1 w-full">
                       <div className="flex items-start gap-2">
-                        <span className="hidden sm:inline pt-2">:</span>
-                        <textarea
-                          {...register('receiverSignature', {
-                            required: 'Signature is required',
-                            minLength: {
-                              value: 3,
-                              message: 'Signature must be at least 3 characters'
-                            }
-                          })}
-                          className={`w-full h-24 sm:h-28 md:h-32 border ${errors.receiverSignature ? 'border-red-500' : 'border-gray-300'} rounded px-3 py-2 text-xs sm:text-sm md:text-base focus:outline-none focus:ring-2 ${errors.receiverSignature ? 'focus:ring-red-500' : 'focus:ring-blue-500'} focus:border-transparent resize-none`}
-                          placeholder="Enter your signature"
-                        />
+                        <span className="hidden sm:inline mt-2">: </span>
+                        <div>
+                          <SignatureCanvas
+                            ref={sigCanvas}
+                            backgroundColor="#faf9f7"
+                            penColor="black"
+                            canvasProps={{ width: 570, className: 'sigCanvas border border-gray-300 rounded' }}
+                            onEnd={() => {
+                              const signatureDataUrl = sigCanvas.current?.toDataURL();
+                              setReceiverSignature(signatureDataUrl || '');
+                            }}
+                          />
+                          <div className="flex justify-between mt-2">
+                            <button
+                              type="button"
+                              onClick={clearSignature}
+                              className="bg-red-500 text-white px-4 py-1.5 rounded text-xs hover:bg-red-600 transition-colors"
+                            >
+                              Clear
+                            </button>
+                          </div>
+                        </div>
                       </div>
-                      {errors.receiverSignature && (
-                        <p className="text-red-500 text-xs mt-1 sm:ml-4">{errors.receiverSignature.message}</p>
-                      )}
                     </div>
+
                   </div>
 
                   {/* Action Buttons */}
@@ -454,7 +515,7 @@ export default function PropertyDetailsForm() {
           }
         </div>
       </div>
-      <DocumentModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} data={data}/>
+      <DocumentModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} data={data} />
     </div>
   );
 }
