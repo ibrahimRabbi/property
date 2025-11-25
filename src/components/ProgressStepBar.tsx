@@ -4,7 +4,6 @@ const ProgressStepBar = ({data}:{data:any}) => {
  
 
   const [currentStatus, setCurrentStatus] = useState(data?.status);
-  
  
   const steps = [
     { id: 'created', label: 'New Leads', value: '$947' },
@@ -22,6 +21,8 @@ const ProgressStepBar = ({data}:{data:any}) => {
   const isStepActive = (index:number) => {
     return index <= currentStepIndex;
   };
+
+ 
   
   return (
     <div className="w-full p-4 md:p-8">
@@ -98,7 +99,6 @@ const ProgressStepBar = ({data}:{data:any}) => {
           ))}
         </div>
       </div>
-      
      
     </div>
   );

@@ -36,7 +36,7 @@ export default function PropertyDetailsForm() {
 
 
   const queryParam = useSearchParams()
-  const daynamicSegment = useParams()
+  // const daynamicSegment = useParams()
   const id = queryParam.get('id')
   const fileData = new FormData();
 
@@ -58,7 +58,6 @@ export default function PropertyDetailsForm() {
     }
   };
 
-
   const getSignature = () => {
     if (sigCanvas.current) {
       const signatureDataUrl = sigCanvas.current.toDataURL();
@@ -68,7 +67,6 @@ export default function PropertyDetailsForm() {
     return '';
   };
 
-
   const onSubmit = async (data: FormData) => {
     const signatureDataUrl = getSignature();
 
@@ -77,7 +75,7 @@ export default function PropertyDetailsForm() {
       toast.error('Please fix all validation errors before submitting');
       return;
     }
-    
+
 
     let imageUrl = '';
     try {
@@ -95,10 +93,10 @@ export default function PropertyDetailsForm() {
 
 
       const added = await addData({ id, data: dataBody }).unwrap();
-      console.log('added', added);
+
       if (added?.code === 200) {
         toast.success(added?.message);
-        //router.push('/');
+        refetch()
       }
     } catch (error: any) {
       console.log('error', error);
@@ -109,9 +107,9 @@ export default function PropertyDetailsForm() {
   const signatureHandler = async () => {
     try {
 
-       const signatureDataUrl = getSignature();
+      const signatureDataUrl = getSignature();
 
-    
+
       const adding = await addSenderSigneture({ id, data: { senderSignature: signatureDataUrl } }).unwrap();
       if (adding?.code === 200) {
         toast.success(adding?.message);
@@ -252,7 +250,10 @@ export default function PropertyDetailsForm() {
                       Reciver Signature
                     </div>
                     <div className="text-gray-900 break-words sm:ml-2">
-                      <span className="hidden sm:inline">: </span>{data?.data?.receiverSignature}
+                      <div className="flex items-start gap-2">
+                        <span className="hidden sm:inline">: </span>
+                        <img width={250} src={data?.data?.receiverSignature} alt="" />
+                      </div>
                     </div>
                   </div>
                   {
@@ -261,7 +262,10 @@ export default function PropertyDetailsForm() {
                         owner Signature
                       </div>
                       <div className="text-gray-900 break-words sm:ml-2">
-                        <span className="hidden sm:inline">: </span>{data?.data?.senderSignature}
+                        <div className="flex items-start gap-2">
+                          <span className="hidden sm:inline">: </span>
+                          <img width={250} src={data?.data?.senderSignature} alt="" />
+                        </div>
                       </div>
                     </div> : ''
                   }
@@ -296,7 +300,7 @@ export default function PropertyDetailsForm() {
                             <button
                               type="button"
                               onClick={clearSignature}
-                              className="bg-red-500 text-white px-4 py-1.5 rounded text-xs hover:bg-red-600 transition-colors"
+                              className="bg-green-500 text-white px-4 py-1.5 rounded text-xs hover:bg-green-600 transition-colors"
                             >
                               Clear
                             </button>
@@ -483,7 +487,7 @@ export default function PropertyDetailsForm() {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4 sm:pt-6 justify-center pb-6">
+                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-24 sm:pt-6 justify-center pb-6">
                     <button
                       type="button"
                       className="bg-red-600 text-white px-8 sm:px-10 md:px-12 py-2 sm:py-2.5 md:py-3 rounded text-xs sm:text-sm md:text-xs font-medium hover:bg-red-700 transition-colors w-full sm:w-auto active:scale-95"

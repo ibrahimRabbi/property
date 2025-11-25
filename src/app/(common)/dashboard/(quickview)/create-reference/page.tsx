@@ -22,13 +22,13 @@ export default function PropertyOwnerForm() {
   const { register, handleSubmit, formState: { errors }, } = useForm<FormValues>();
   const [create] = useCreateReferanceMutation()
   const router = useRouter();
-    const { refetch } = useGetAllReferenceQuery({})
+  const { refetch } = useGetAllReferenceQuery({})
 
 
 
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
-   
+
     try {
       const created = await create(data).unwrap()
 
@@ -37,7 +37,7 @@ export default function PropertyOwnerForm() {
         router.push(`/dashboard/select-user?referId=${created?.data?._id}`);
         refetch()
       }
-     
+
     } catch (err: any) {
       toast.error(err?.data?.message || 'something went wrong')
     }
@@ -46,7 +46,7 @@ export default function PropertyOwnerForm() {
 
   return (
     <div className="w-full px-4 sm:px-6 md:px-10 lg:px-16">
-      <ScannerHeader title="Create New Reference"/>
+      <ScannerHeader title="Create New Reference" />
 
       {/* Form Container */}
       <div className="border-[#64F675] border rounded-xl p-6 sm:p-8 md:p-10 bg-white shadow-sm mt-10 sm:mt-14">
