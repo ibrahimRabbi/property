@@ -58,7 +58,7 @@ const BusinessContent = ({ data }: { data: any }) => {
                 Referral Fee
               </div>
               <div className="text-gray-900 break-words sm:ml-2">
-                <span className="hidden sm:inline">: </span>{data?.data?.ReferralFee || 345600}$
+                <span className="hidden sm:inline">: </span>{data?.data?.referralFee}$
               </div>
             </div>
 

@@ -25,7 +25,7 @@ interface FormData {
 
 
 
-export default function AgentetailsForm() {
+export default function AgentetailsForm({data, refetch }: { data: any, refetch: any }) {
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({ mode: 'onSubmit' });
 
   const [profilePicture, setProfilePicture] = useState<File | null>(null);
@@ -42,8 +42,6 @@ export default function AgentetailsForm() {
   const id = queryParam.get('id')
   const fileData = new FormData();
 
-
-  const { data, isLoading, refetch } = useGetSingleReferenceQuery({ id })
   const [addData] = useReciverAcceptReferMutation()
   const [uploadImage] = useUploadImageMutation();
   const [addSenderSigneture] = useSenderSignetureMutation();
@@ -137,11 +135,6 @@ export default function AgentetailsForm() {
     sigCanvas.current?.clear();
     setReceiverSignature('');
   };
-
-
-  if (isLoading) {
-    return <div className="flex items-center justify-center min-h-screen text-base md:text-lg">Loading...</div>
-  }
 
 
   return (

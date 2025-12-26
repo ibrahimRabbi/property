@@ -20,12 +20,10 @@ interface FormData {
 
 
 
-export default function BusinessDetailsForm() {
+export default function BusinessDetailsForm({data, refetch}: {data: any, refetch: any}) {
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({ mode: 'onSubmit' });
 
-  const [profilePicture, setProfilePicture] = useState<File | null>(null);
-  const [fileError, setFileError] = useState<string>('');
-  // const [senderSigneture, setSenderSigneture] = useState<string>('');
+  
   const [receiverSignature, setReceiverSignature] = useState<string>('');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -38,7 +36,7 @@ export default function BusinessDetailsForm() {
   const fileData = new FormData();
 
 
-  const { data, isLoading, refetch } = useGetSingleReferenceQuery({ id })
+  
   const [addData] = useReciverAcceptReferMutation()
   const [uploadImage] = useUploadImageMutation();
   const [addSenderSigneture] = useSenderSignetureMutation();
@@ -57,24 +55,8 @@ export default function BusinessDetailsForm() {
 
   const onSubmit = async (data: FormData) => {
     const signatureDataUrl = getSignature();
-
-    if (!profilePicture) {
-      setFileError('Document is required');
-      toast.error('Please fix all validation errors before submitting');
-      return;
-    }
-
-
-    let imageUrl = '';
     try {
-      if (profilePicture) {
-        fileData.append('file', profilePicture);
-        const uploading = await uploadImage(fileData).unwrap()
-        imageUrl = uploading?.data?.url
-      }
-
       const dataBody = {
-        documents: imageUrl || '',
         ...data,
         receiverSignature: signatureDataUrl
       };
@@ -123,11 +105,6 @@ export default function BusinessDetailsForm() {
     sigCanvas.current?.clear();
     setReceiverSignature('');
   };
-
-
-  if (isLoading) {
-    return <div className="flex items-center justify-center min-h-screen text-base md:text-lg">Loading...</div>
-  }
 
 
   return (

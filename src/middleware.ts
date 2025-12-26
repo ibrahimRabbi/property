@@ -15,7 +15,7 @@ export async function middleware(request: NextRequest) {
     }
     
     try { 
-        const profileResponse = await fetch('https://agent-mamun.sarv.live/api/v1/user/me', {
+        const profileResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/user/me` , {
             method: 'GET',
             headers: {
                 'authorization': `Bearer ${token}`,

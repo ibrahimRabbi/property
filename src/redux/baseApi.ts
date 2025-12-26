@@ -8,7 +8,7 @@ export const baseApi = createApi({
     baseQuery: fetchBaseQuery({
         //    'https://api.carim.com.au/api/v1'
         // 'https://agent-mamun.sarv.live/api/v1'
-        baseUrl: 'https://agent-mamun.sarv.live/api/v1',
+        baseUrl: `${process.env.NEXT_PUBLIC_API_URL}/api/v1`,
         credentials: "include",
         prepareHeaders: (headers) => {
             const token = getCookie('token');
