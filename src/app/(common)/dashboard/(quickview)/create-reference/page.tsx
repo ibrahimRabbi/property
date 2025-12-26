@@ -1,55 +1,204 @@
 "use client";
 import { useCreateReferanceMutation, useGetAllReferenceQuery } from "@/redux/baseApi";
-// import qrCode from "../../../../../../public/qr.svg";
-// import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import toast from "react-hot-toast";
 import ScannerHeader from "../../_component/ScannerHeader";
+import { Suspense, useEffect, useRef, useState } from "react";
+import Script from "next/script";
+import { Autocomplete } from "@react-google-maps/api";
 
-type FormValues = {
+
+type AddressField = string;
+
+interface CreateReferencePayload {
   ownerName: string;
   ownerPhone: string;
   ownerEmail: string;
   howToContact: string;
-  postalCode: string;
   address: string;
-};
+  postalCode: string
+}
+
+function parseGooglePlaceResult(place: google.maps.places.PlaceResult) {
+
+
+  let city = '';
+  let state = '';
+  let country = '';
+  let postalCode = '';
+
+  place.address_components?.forEach(component => {
+    const types = component.types;
+
+
+    if (types.includes('locality')) {
+      city = component.long_name;
+    }
+
+
+    if (types.includes('administrative_area_level_1')) {
+      state = component.long_name;
+
+    }
+
+    if (types.includes('postal_code')) {
+      postalCode = component.long_name;
+    }
+
+    if (types.includes('country')) {
+      country = component.long_name;
+    }
+
+  });
+
+
+  return {
+    city,
+    state,
+    country,
+    postalCode,
+    fullAddress: place.formatted_address as string
+  };
+}
+
+
+
+
 
 
 export default function PropertyOwnerForm() {
-
-  const { register, handleSubmit, formState: { errors }, } = useForm<FormValues>();
-  const [create] = useCreateReferanceMutation()
+  const { register, handleSubmit, formState: { errors }, setValue } = useForm();
+  const [create] = useCreateReferanceMutation();
   const router = useRouter();
-  const { refetch } = useGetAllReferenceQuery({})
+  const { refetch } = useGetAllReferenceQuery({});
+  // Function to convert address to lat/lng
+  // const geocodeAddress = (address: string) => {
+  //   if (window.google) {
+  //     const geocoder = new window.google.maps.Geocoder();
+
+
+  //     geocoder.geocode({ address }, (results, status) => {
+  //       if (status === 'OK' && results[0]) {
+  //         const location = results[0].geometry.location;
+  //         setLatLng({
+  //           lat: location.lat(),
+  //           lng: location.lng(),
+  //         });
+  //       } else {
+  //         console.error('Geocode was not successful for the following reason: ' + status);
+  //       }
+  //     });
+  //   }
+  // };
+
+
+  const [street, setStreet] = useState("");
+  const [state, setState] = useState<AddressField>("");
+  const [city, setCity] = useState<AddressField>("");
+  const [postCode, setpostCode] = useState<AddressField>("");
+  const [house, setHouse] = useState<AddressField>("");
+  const [isLoaded, setIsLoaded] = useState(false);
+  const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
+
+
+  const [fullAddress, setfullAddress] = useState('')
+
+
+  const handlePlaceChanged = () => {
+    if (!autocompleteRef.current) return;
+
+    const place = autocompleteRef.current.getPlace();
+    const formattedAddress = place.formatted_address || fullAddress;
+    setfullAddress(formattedAddress);
+    setStreet(formattedAddress)
+    const result = parseGooglePlaceResult(place as {});
+    setStreet(place.name as string)
+    setCity(result.city)
+    setState(result.state)
+    setpostCode(result.postalCode)
+  };
 
 
 
+  // const handleAddressChange = (field: string, value: string) => {
 
-  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+  //   switch (field) {
+  //     case "fullAddress":
+  //       setfullAddress(value)
+  //       break;
+  //     case "city":
+  //       setCity(value);
+  //       break;
+  //     case "state":
+  //       setState(value);
+  //       break;
+  //     case "postCode":
+  //       setpostCode(value);
+  //       break;
+
+  //   }
+
+  //   const updatedAddress = {
+  //     fullAddress,
+  //     state,
+  //     city,
+  //     postCode,
+  //     [field]: value,
+  //   };
+
+  //   const fullAddressString = [
+  //     updatedAddress.fullAddress,
+  //     updatedAddress.city,
+  //     updatedAddress.state,
+  //     updatedAddress.postCode,
+  //   ]
+  //     .filter(Boolean)
+  //     .join(", ");
+
+  //   setAdd(fullAddressString);
+
+  // };
+
+
+
+  const onSubmit = async (data: Partial<CreateReferencePayload>) => {
+    const payload = {
+      ...data,
+      postalCode: postCode,
+      address: `${house === '' ? '' : house} ${street}, ${city} ${state} ${postCode}, Australia`
+    };
 
     try {
-      const created = await create(data).unwrap()
-
+      const created = await create(payload).unwrap();
       if (created?.code === 201) {
-        toast.success(created?.message)
+        toast.success(created?.message);
         router.push(`/dashboard/select-user?referId=${created?.data?._id}`);
-        refetch()
+        refetch();
       }
-
     } catch (err: any) {
-      toast.error(err?.data?.message || 'something went wrong')
+      toast.error(err?.data?.message || 'Something went wrong');
     }
-
   };
+
+
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.onload = () => {
+        if (window.google) {
+          setIsLoaded(true);
+        }
+      };
+    }
+  }, []);
 
   return (
     <div className="w-full px-4 sm:px-6 md:px-10 lg:px-16">
       <ScannerHeader title="Create New Reference" />
 
       {/* Form Container */}
-      <div className="border-[#64F675] border rounded-xl p-6 sm:p-8 md:p-10 bg-white shadow-sm mt-10 sm:mt-14">
+      <div className="border-[#64F675] border rounded-xl p-6 sm:p-8 md:p-10 bg-white shadow-sm my-10 sm:my-14">
         {/* Step Heading */}
         <div className="text-center mb-6 sm:mb-10">
           <h2 className="text-[#0EA800] text-lg sm:text-xl font-semibold">
@@ -73,12 +222,12 @@ export default function PropertyOwnerForm() {
             <div className="flex-1 w-full">
               <input
                 {...register("ownerName", { required: "Full name is required" })}
-                placeholder="enter first name"
+                placeholder="enter full name"
                 className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#2ecc71]"
               />
               {errors.ownerName && (
                 <p className="text-red-500 text-xs sm:text-sm mt-1">
-                  {errors.ownerName.message}
+                  {errors.ownerName.message as string}
                 </p>
               )}
             </div>
@@ -103,7 +252,7 @@ export default function PropertyOwnerForm() {
               />
               {errors.ownerPhone && (
                 <p className="text-red-500 text-xs sm:text-sm mt-1">
-                  {errors.ownerPhone.message}
+                  {errors.ownerPhone.message as string}
                 </p>
               )}
             </div>
@@ -129,7 +278,7 @@ export default function PropertyOwnerForm() {
               />
               {errors.ownerEmail && (
                 <p className="text-red-500 text-xs sm:text-sm mt-1">
-                  {errors.ownerEmail.message}
+                  {errors.ownerEmail.message as string}
                 </p>
               )}
             </div>
@@ -153,37 +302,108 @@ export default function PropertyOwnerForm() {
               </select>
               {errors.howToContact && (
                 <p className="text-red-500 text-xs sm:text-sm mt-1">
-                  {errors.howToContact.message}
+                  {errors.howToContact.message as string}
                 </p>
               )}
             </div>
           </div>
 
           {/* Property Address */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
-            <label className="w-full sm:w-40 text-gray-700 font-medium text-sm sm:text-base">
-              Property Address
-            </label>
-            <div className="flex flex-col sm:flex-row flex-1 gap-2 w-full">
-              <select
-                {...register("postalCode", { required: "Post code is required" })}
-                className="border border-gray-300 rounded-md px-3 py-2 text-gray-600 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#2ecc71] w-full sm:w-40"
-              >
-                <option value="">Post Code</option>
-                <option value="1212">1212</option>
-                <option value="1414">1414</option>
-              </select>
-              <input
-                {...register("address", { required: "Address is required" })}
-                placeholder="Address"
-                className="flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#2ecc71]"
+          <div className="grid lg:grid-cols-2 grid-cols-1 gap-8 lg:gap-4">
+
+            <div className="flex-1 w-full">
+              {/* AIzaSyBaJYAi23RdaFYGZTlppT3_xK-WWw0Z8wM */}
+              {/* AIzaSyC0vcu3MtubW_o4PSOSNHez-UVM5A4yEnE */}
+              <Script
+                strategy="afterInteractive"
+                src={`https://maps.googleapis.com/maps/api/js?key=AIzaSyC0vcu3MtubW_o4PSOSNHez-UVM5A4yEnE&libraries=places`}
+                onLoad={() => setIsLoaded(true)}
               />
+              <label className="block text-xs font-medium mb-1">Address</label>
+              <div className="w-full flex-1">
+                {isLoaded ? (
+                  <Autocomplete
+                    onLoad={(autocomplete) => {
+                      autocompleteRef.current = autocomplete;
+                    }}
+                    onPlaceChanged={handlePlaceChanged}
+                    options={{
+                      types: ["geocode", "establishment"],
+                      fields: ["address_components", "formatted_address", "geometry", "name"],
+                      componentRestrictions: { country: "au" },
+                    }}>
+                    <input
+                      value={street}
+                      onChange={(e) => setStreet(e.target.value)}
+                      placeholder="Type full address...."
+                      className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#2ecc71]"
+                    />
+
+                  </Autocomplete>
+                ) : (
+                  ''
+                )}
+                {errors.address && (
+                  <p className="text-red-500 text-xs sm:text-sm mt-1">
+                    {errors.address.message as string}
+                  </p>
+                )}
+              </div>
             </div>
-            {(errors.postalCode || errors.address) && (
-              <p className="text-red-500 text-xs sm:text-sm mt-1 sm:ml-40">
-                {errors.postalCode?.message || errors.address?.message}
-              </p>
-            )}
+
+            {/* house no unit */}
+            <div className="flex-1 w-full">
+              <label className="block text-xs font-medium mb-1">Apartment / Suite / Unit (Optional)</label>
+              <input
+
+                value={house}
+                onChange={(e) => setHouse(e.target.value)}
+                placeholder="e.g. Apt 5B, Unit 12..."
+                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#2ecc71]"
+              />
+
+            </div>
+
+            {/* city */}
+            <div className="flex-1 w-full">
+              <label className="block text-xs font-medium mb-1">City / suburban</label>
+              <input
+
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="type city...."
+                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#2ecc71]"
+              />
+
+            </div>
+
+
+
+            {/* state */}
+            <div className="flex-1 w-full">
+              <label className="block text-xs font-medium mb-1">State</label>
+              <input
+
+                value={state}
+                onChange={(e) => setState(e.target.value)}
+                placeholder="type state name"
+                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#2ecc71]"
+              />
+
+            </div>
+
+            {/* post code */}
+            <div className="flex-1 w-full">
+              <label className="block text-xs font-medium mb-1">post Code</label>
+              <input
+
+                value={postCode}
+                onChange={(e) => setpostCode(e.target.value)}
+                placeholder="type post code...."
+                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#2ecc71]"
+              />
+
+            </div>
           </div>
 
           {/* Next Button */}

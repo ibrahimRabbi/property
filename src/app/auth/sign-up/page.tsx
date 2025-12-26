@@ -9,7 +9,9 @@ import toast from 'react-hot-toast';
 
 // Define the types for the form data
 type FormData = {
-  name: string;
+  firstName?: string;
+  lastName?: string;
+  name : string;
   email: string;
   password: string;
   confirmPassword: string;
@@ -29,8 +31,16 @@ export default function SignUpForm() {
    
   const onSubmit: SubmitHandler<FormData> = async (data) => {
     try {
-       delete data.terms;
-      const created = await signup({...data, role:role}).unwrap()
+       
+      const finalData = {
+        name : `${data?.firstName} ${data?.lastName}`,
+        email : data?.email,
+        password : data?.password,
+        confirmPassword : data?.confirmPassword,
+        role:role
+      }
+      
+      const created = await signup(finalData).unwrap()
  
       if (created?.code === 201) {
         toast.success(created?.message)
@@ -65,19 +75,35 @@ export default function SignUpForm() {
           {/* Name Field */}
           <div>
             <label htmlFor="name" className="block text-gray-800 font-medium mb-1.5 sm:mb-2 text-sm sm:text-base">
-              Name
+             First Name
             </label>
             <input
               type="text"
               id="name"
-              placeholder="Enter your name"
-              {...register('name', {
-                required: 'Name is required',
+              placeholder="Enter your Frist name"
+              {...register('firstName', {
+                required: 'First Name is required',
                 minLength: { value: 2, message: 'Name must be at least 2 characters' }
               })}
               className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-gray-700 placeholder:text-gray-400 text-sm sm:text-base"
             />
-            {errors.name && <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.name.message}</p>}
+            {errors.firstName && <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.firstName.message}</p>}
+          </div>
+          <div>
+            <label htmlFor="name" className="block text-gray-800 font-medium mb-1.5 sm:mb-2 text-sm sm:text-base">
+             Last Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Enter your Last name"
+              {...register('lastName', {
+                required: 'Last Name is required',
+                minLength: { value: 2, message: 'Name must be at least 2 characters' }
+              })}
+              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-gray-700 placeholder:text-gray-400 text-sm sm:text-base"
+            />
+            {errors.lastName && <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.lastName.message}</p>}
           </div>
 
           {/* Email Field */}

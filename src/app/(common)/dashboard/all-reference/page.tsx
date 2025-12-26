@@ -28,7 +28,7 @@ const TableWithInlineFilters = () => {
   }
   const { data, refetch } = useGetAllReferenceQuery(queryData)
 
- 
+
 
   const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUserName(e?.target?.value)
@@ -71,7 +71,7 @@ const TableWithInlineFilters = () => {
 
       {/* Desktop Table View */}
       <div className="hidden lg:block overflow-x-auto mt-6">
-        <table className="min-w-full text-sm font-poppins border-collapse">
+        <table className="min-w-full text-sm font-poppins border-separate border-spacing-y-2">
           <thead>
             <tr className="bg-[#0EA800] text-white text-left">
               <th className="py-3 px-4 font-semibold">User</th>
@@ -99,16 +99,15 @@ const TableWithInlineFilters = () => {
             </tr>
           </thead>
 
-          <tbody>
+          <tbody className="">
             {data?.data.map((item: any, idx: number) => (
               <tr
                 key={idx}
                 className={
                   idx % 2 === 0
-                    ? "bg-[#f7fff7]"
-                    : "bg-white border-t border-gray-100"
-                }
-              >
+                    ? 'bg-[#f7fff2] border-t border-b border-gray-800'
+                    : 'bg-[#f8f8f8] border-t border-b border-gray-800'
+                }>
                 <td className="py-3 px-4 text-gray-800">
                   {
                     item?.type === 'sent' ? (
@@ -132,10 +131,10 @@ const TableWithInlineFilters = () => {
                 </td>
                 <td className="py-3 px-4 text-gray-800">{item.ownerPhone}</td>
                 <td className="py-3 px-4 text-gray-800">{item.type === 'sent' ? item.sender?.role : item?.receiver?.role}</td>
-                <td className="py-3 px-4 text-gray-800">{item.type}</td>
-                <td className="py-3 px-4 text-gray-800">{item.postalCode}</td>
+                <td className="py-3 px-4 text-gray-800 text center block mx-auto">{item.type}</td>
+                <td className="py-3 px-4 text-gray-800 w-[10%]">{item.postalCode}</td>
                 <td className="py-3 px-4 text-gray-800">{item.address}</td>
-                <td className="py-3 px-4 text-center">
+                <td className="py-3 px-4 text-center w-[15%]">
                   <Link href={`/dashboard/all-reference/${item?.type}?id=${item?._id}`}>
                     <button className="bg-[#8ae234] hover:bg-[#78d130] text-white text-sm px-4 py-1.5 rounded-md transition-all">
                       View Details
@@ -170,10 +169,10 @@ const TableWithInlineFilters = () => {
             <div className="bg-gray-50 px-4 py-3 border-b border-gray-200">
               {item?.type === 'sent' ? (
                 <div className="flex items-center gap-3">
-                  <img 
-                    src={item?.receiver?.profileImage} 
-                    className="w-12 h-12 rounded-full object-cover" 
-                    alt="user Image" 
+                  <img
+                    src={item?.receiver?.profileImage}
+                    className="w-12 h-12 rounded-full object-cover"
+                    alt="user Image"
                   />
                   <div className="flex-1">
                     <div className="font-semibold text-base text-gray-900">
@@ -189,10 +188,10 @@ const TableWithInlineFilters = () => {
                 </div>
               ) : (
                 <div className="flex items-center gap-3">
-                  <img 
-                    src={item?.sender?.profileImage} 
-                    className="w-12 h-12 rounded-full object-cover" 
-                    alt="user Image" 
+                  <img
+                    src={item?.sender?.profileImage}
+                    className="w-12 h-12 rounded-full object-cover"
+                    alt="user Image"
                   />
                   <div className="flex-1">
                     <div className="font-semibold text-base text-gray-900">
@@ -212,6 +211,11 @@ const TableWithInlineFilters = () => {
             {/* Card Body */}
             <div className="p-4 space-y-3">
               <div className="flex justify-between py-2 border-b border-gray-100">
+                <span className="text-sm font-semibold text-gray-600">Address</span>
+                <span className="text-sm text-gray-800 text-right font-semibold">{item.address}</span>
+              </div>
+
+              <div className="flex justify-between py-2 border-b border-gray-100">
                 <span className="text-sm font-semibold text-gray-600">Number</span>
                 <span className="text-sm text-gray-800">{item.ownerPhone}</span>
               </div>
@@ -226,10 +230,7 @@ const TableWithInlineFilters = () => {
                 <span className="text-sm text-gray-800">{item.postalCode}</span>
               </div>
 
-              <div className="flex justify-between py-2 border-b border-gray-100">
-                <span className="text-sm font-semibold text-gray-600">Address</span>
-                <span className="text-sm text-gray-800 text-right">{item.address}</span>
-              </div>
+
 
               {/* Action Button */}
               <div className="pt-2">

@@ -142,6 +142,14 @@ export const baseApi = createApi({
                 }
             }
         }),
+        getSubscription: builder.query({
+            query: () => {
+                return {
+                    url: `/subscription`,
+                    method: 'GET',
+                }
+            }
+        }),
 
 
 
@@ -260,4 +268,4 @@ export const baseApi = createApi({
 })
 
 
-export const { useCreateReferanceMutation, useGetAgentHistoryWithSearchQuery, useAssignReciverMutation, useGetAllReferenceQuery, useGetSingleReferenceQuery, useSignupMutation, useUploadImageMutation, useCompletedProfileMutation, useVerifyEmailMutation, useResendOtpMutation, useLoginMutation, useGetMyProfileQuery, useUpdateProfileMutation, useReciverAcceptReferMutation, useSenderSignetureMutation, useUpdateStatusMutation, useGetAllNotificationQuery, useForgetPasswordMutation, useChangePasswordMutation, useConnectedListQuery, useLeadStatusQuery, useAddConnectListMutation, useDeleteConnectListMutation } = baseApi
+export const { useCreateReferanceMutation, useGetAgentHistoryWithSearchQuery, useAssignReciverMutation, useGetAllReferenceQuery, useGetSingleReferenceQuery, useSignupMutation, useUploadImageMutation, useCompletedProfileMutation, useVerifyEmailMutation, useResendOtpMutation, useLoginMutation, useGetMyProfileQuery, useUpdateProfileMutation, useReciverAcceptReferMutation, useSenderSignetureMutation, useUpdateStatusMutation, useGetAllNotificationQuery, useForgetPasswordMutation, useChangePasswordMutation, useConnectedListQuery, useLeadStatusQuery, useAddConnectListMutation, useDeleteConnectListMutation, useGetSubscriptionQuery } = baseApi

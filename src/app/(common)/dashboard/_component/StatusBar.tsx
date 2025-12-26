@@ -42,9 +42,9 @@ export default function StatusBar() {
                                 <span className="text-lg text-white opacity-90 font-medium">
                                     {status.label}
                                 </span>
-                                <span className="text-sm text-white opacity-75">
+                                {/* <span className="text-sm text-white opacity-75">
                                     Value: {status.value}
-                                </span>
+                                </span> */}
                             </div>
                         </div>
                     );

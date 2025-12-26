@@ -25,14 +25,15 @@ const Navber = async () => {
                 {
                     myProfile?.data ?
                         <div className='flex items-center gap-1'>
-                            <Crown className='size-9 cursor-pointer hover:text-zinc-800 mr-6 bg-amber-200 p-2 rounded-full text-amber-600' />
-                            <Bell className='size-9 cursor-pointer hover:text-zinc-800 mr-6 bg-green-200 p-2 rounded-full text-green-700' />
+                            <Link href='/subscription'><Crown className='size-9 cursor-pointer hover:text-zinc-800 mr-6 bg-amber-200 p-2 rounded-full text-amber-600' /></Link>
+                            <Link href='/dashboard/notification'><Bell className='size-9 cursor-pointer hover:text-zinc-800 mr-6 bg-green-200 p-2 rounded-full text-green-700' /></Link>
+                            
 
                             <div className="dropdown dropdown-end">
                                 <div tabIndex={0} role="button">
                                     <div className='flex items-center gap-2 cursor-pointer'>
                                         <img
-                                            src={myProfile?.data?.profileImage || '/default-profile.png'}
+                                            src={myProfile?.data?.profileImage || 'https://res.cloudinary.com/dymnrefpr/image/upload/v1757822614/qzvkz2mczodyvwasqtlk.jpg'}
                                             alt="Profile"
                                             className="rounded-full object-cover w-12 h-12 hover:scale-105 ring-2 ring-amber-200 hover:ring-amber-400 transition-transform duration-300"
                                         />

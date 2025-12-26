@@ -16,7 +16,7 @@ export default function ResponsiveRecordsTable({ data }: { data: any }) {
 
       {/* Desktop Table View */}
       <div className="hidden lg:block overflow-x-auto mt-6">
-        <table className="min-w-full text-sm font-poppins border-collapse">
+        <table className="min-w-full text-sm font-poppins border-separate border-spacing-y-2">
           <thead>
             <tr className="bg-[#0EA800] text-white text-left">
               <th className="py-3 px-4 font-semibold">User</th>
@@ -24,7 +24,7 @@ export default function ResponsiveRecordsTable({ data }: { data: any }) {
               <th className="py-3 px-4 font-semibold">Role</th>
               <th className="py-3 px-4 font-semibold">Refer Status</th>
               <th className="py-3 px-4 font-semibold">Post Code</th>
-              <th className="py-3 px-4 font-semibold">Address</th>
+              <th className="py-3 px-4 font-semibold" style={{ minWidth: '200px', maxWidth: '250px' }}>Address</th>
               <th className="py-3 px-4 font-semibold text-center">Action</th>
             </tr>
           </thead>
@@ -35,8 +35,8 @@ export default function ResponsiveRecordsTable({ data }: { data: any }) {
                 key={idx}
                 className={
                   idx % 2 === 0
-                    ? "bg-[#f7fff7]"
-                    : "bg-white border-t border-gray-100"
+                   ? 'bg-[#f7fff2] border-t border-b border-gray-800'
+                    : 'bg-[#f8f8f8] border-t border-b border-gray-800'
                 }
               >
                 <td className="py-3 px-4 text-gray-800">
@@ -72,7 +72,7 @@ export default function ResponsiveRecordsTable({ data }: { data: any }) {
                 </td>
                 <td className="py-3 px-4 text-gray-800">{item.type}</td>
                 <td className="py-3 px-4 text-gray-800">{item.postalCode}</td>
-                <td className="py-3 px-4 text-gray-800">{item.address}</td>
+                <td className="py-3 px-4 text-gray-800" style={{ minWidth: '200px', maxWidth: '250px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={item.address}>{item.address}</td>
                 <td className="py-3 px-4 text-center">
                   <Link href={`/dashboard/all-reference/${item?.type}?id=${item?._id}`}>
                     <button className="bg-[#8ae234] hover:bg-[#78d130] text-white text-sm px-4 py-1.5 rounded-md transition-all">
@@ -131,7 +131,7 @@ export default function ResponsiveRecordsTable({ data }: { data: any }) {
               </div>
 
               <div className="flex justify-between py-2 border-b border-gray-100">
-                <span className="text-sm font-semibold text-gray-600">Address</span>
+                <span className="text-sm  text-gray-600">Address</span>
                 <span className="text-sm text-gray-800 text-right">{item.address}</span>
               </div>
 
